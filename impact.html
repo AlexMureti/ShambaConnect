@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact - Shamba Connect</title>
+    <meta name="description" content="See the measurable impact of Shamba Connect's urban farming initiatives. Over 1,800 gardens installed, 4,000+ farmers trained, and communities transformed.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#2D5016',
+                        'medium-green': '#4A7C59',
+                        'earth-brown': '#8B4513',
+                        'warm-cream': '#F5F5DC',
+                        'success-green': '#228B22'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'script': ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .impact-hero-bg {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.8), rgba(74, 124, 89, 0.6)), 
+                        url('https://kimi-web-img.moonshot.cn/img/blogger.googleusercontent.com/5c3001aed222e12e0c8be326a518ba8425ebdcf2.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .impact-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(45, 80, 22, 0.15);
+        }
+        
+        .chart-container {
+            height: 400px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+        }
+        
+        .success-story-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .success-story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(45, 80, 22, 0.15);
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.animate-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .metric-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2D5016;
+            line-height: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .metric-number {
+                font-size: 2rem;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-warm-cream font-body text-gray-800">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-forest-green">Shamba Connect</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">Home</a>
+                    <a href="services.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">Services</a>
+                    <a href="impact.html" class="nav-link text-forest-green font-semibold">Impact</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">About</a>
+                    <a href="#contact" class="nav-link bg-forest-green text-white px-4 py-2 rounded-lg hover:bg-medium-green transition-colors">Contact</a>
+                </div>
+                
+                <button class="nav-toggle md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="impact-hero-bg pt-24 pb-16 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6">Growing Communities, Harvesting Hope</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+                Since 2018, we've been transforming urban spaces and empowering families across Nairobi. 
+                Our impact goes beyond gardens - we're building food security, one family at a time.
+            </p>
+        </div>
+    </section>
+
+    <!-- Key Metrics Dashboard -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Our Impact by the Numbers</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Measurable results that demonstrate the power of urban agriculture
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="metric-number mb-2" data-target="1800">0</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Household Gardens</h3>
+                    <p class="text-gray-600">Installed across Nairobi and surrounding areas</p>
+                    <div class="mt-4 text-sm text-success-green font-semibold">
+                        +200 gardens in 2024
+                    </div>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="metric-number mb-2" data-target="4000">0</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Farmers Trained</h3>
+                    <p class="text-gray-600">Through workshops and masterclasses</p>
+                    <div class="mt-4 text-sm text-success-green font-semibold">
+                        68% report 30%+ savings
+                    </div>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="metric-number mb-2" data-target="3000">0</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">KG Rabbit Meat</h3>
+                    <p class="text-gray-600">Sustainable protein production</p>
+                    <div class="mt-4 text-sm text-success-green font-semibold">
+                        120 units established
+                    </div>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="metric-number mb-2" data-target="250">0</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Mothers Supported</h3>
+                    <p class="text-gray-600">Weekly vegetables from demo garden</p>
+                    <div class="mt-4 text-sm text-success-green font-semibold">
+                        Makongeni Health Centre
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Growth Chart -->
+            <div class="fade-in-section">
+                <div class="chart-container">
+                    <div id="impact-chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="py-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Success Stories</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Real transformations from families, schools, and communities across Nairobi
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Family Success Story -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-success-green to-medium-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">The Wanjiku Family</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Our 2-bedroom apartment balcony now produces enough vegetables for our family of four. 
+                            We save over KES 3,000 monthly on groceries and my children actually enjoy eating vegetables 
+                            they grew themselves!"
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Utawala, Nairobi</span>
+                            <span>Vertical Tower Garden</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- School Success Story -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-medium-green to-forest-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">Bright Future Academy</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Our school garden serves 300 students with fresh vegetables for lunch. The biology classes 
+                            use it as a living laboratory, and students have started taking seedlings home to start 
+                            their own family gardens."
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Ruai, Nairobi</span>
+                            <span>School Garden Program</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Centre Success Story -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-earth-brown to-success-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">Makongeni Health Centre</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Our demo garden provides fresh, organic vegetables to 250+ expectant mothers weekly. 
+                            The nutrition program has improved birth outcomes and mothers are learning to grow 
+                            their own food at home."
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Makongeni, Nairobi</span>
+                            <span>Community Health Program</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rabbit Farming Success -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-success-green to-earth-brown flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">The Kamau Family Farm</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Starting with just 6 rabbits, we now have a thriving urban farm producing 20kg of meat 
+                            monthly. The organic fertilizer feeds our vegetable garden, creating a perfect closed-loop 
+                            system."
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Ruiru, Kiambu</span>
+                            <span>Rabbit Unit + Garden</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Corporate Success -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-medium-green to-earth-brown flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">Safaricom CSR Program</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Our corporate social responsibility partnership with Shamba Connect has established 
+                            15 school gardens across Nairobi, reaching over 2,000 students with nutrition education 
+                            and fresh food access."
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Multiple Locations</span>
+                            <span>Corporate Partnership</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training Success -->
+                <div class="success-story-card fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-forest-green to-success-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-3">Urban Farming Graduates</h3>
+                        <p class="text-gray-600 mb-4">
+                            "After attending Shamba Connect's weekend masterclass, I started a small herb garden 
+                            that now supplies three local restaurants. I'm earning an extra KES 15,000 monthly 
+                            from my balcony!"
+                        </p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Kileleshwa, Nairobi</span>
+                            <span>Training Program</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Roadmap -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Our Growth Roadmap</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Expanding our impact across Kenya and beyond, with ambitious goals for the next five years
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- 2024 -->
+                <div class="timeline-item flex items-center fade-in-section">
+                    <div class="flex-shrink-0 w-24 h-24 bg-success-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-8">
+                        2024
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-2">Digital Platform Launch</h3>
+                        <p class="text-gray-600 mb-3">
+                            Complete digital training platform with e-commerce for container garden kits. 
+                            Launch online academy for remote learning.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">Digital Platform</span>
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">E-commerce</span>
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">Online Academy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2025 -->
+                <div class="timeline-item flex items-center fade-in-section">
+                    <div class="flex-shrink-0 w-24 h-24 bg-medium-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-8">
+                        2025
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-2">County Partnerships</h3>
+                        <p class="text-gray-600 mb-3">
+                            Partner with 3 counties (Nairobi, Kiambu, Kajiado) to supply school gardens. 
+                            Expand training programs to reach 10,000 farmers.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-medium-green/10 text-medium-green px-3 py-1 rounded-full text-sm">County Partnerships</span>
+                            <span class="bg-medium-green/10 text-medium-green px-3 py-1 rounded-full text-sm">School Gardens</span>
+                            <span class="bg-medium-green/10 text-medium-green px-3 py-1 rounded-full text-sm">10K Farmers</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2026 -->
+                <div class="timeline-item flex items-center fade-in-section">
+                    <div class="flex-shrink-0 w-24 h-24 bg-earth-brown rounded-full flex items-center justify-center text-white font-bold text-xl mr-8">
+                        2026
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-2">Advanced Systems</h3>
+                        <p class="text-gray-600 mb-3">
+                            Introduce hydroponic and aquaponic systems for rooftops and offices. 
+                            Launch commercial urban farming solutions.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-earth-brown/10 text-earth-brown px-3 py-1 rounded-full text-sm">Hydroponics</span>
+                            <span class="bg-earth-brown/10 text-earth-brown px-3 py-1 rounded-full text-sm">Aquaponics</span>
+                            <span class="bg-earth-brown/10 text-earth-brown px-3 py-1 rounded-full text-sm">Commercial Solutions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2027 -->
+                <div class="timeline-item flex items-center fade-in-section">
+                    <div class="flex-shrink-0 w-24 h-24 bg-forest-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-8">
+                        2027
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-2">Central Hub</h3>
+                        <p class="text-gray-600 mb-3">
+                            Set up a 2-acre central propagation and training hub in Ruai. 
+                            Establish research partnerships with universities.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-forest-green/10 text-forest-green px-3 py-1 rounded-full text-sm">Training Hub</span>
+                            <span class="bg-forest-green/10 text-forest-green px-3 py-1 rounded-full text-sm">Research Center</span>
+                            <span class="bg-forest-green/10 text-forest-green px-3 py-1 rounded-full text-sm">Propagation Facility</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2028 -->
+                <div class="timeline-item flex items-center fade-in-section">
+                    <div class="flex-shrink-0 w-24 h-24 bg-success-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-8">
+                        2028
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-2">Regional Expansion</h3>
+                        <p class="text-gray-600 mb-3">
+                            Franchise "Shamba Connect Lite" depots in five Kenyan cities. 
+                            Explore East African export opportunities for rabbit meat.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">Franchise</span>
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">5 Cities</span>
+                            <span class="bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm">EA Export</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners & Recognition -->
+    <section class="py-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Partners & Recognition</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Working together with leading organizations to amplify our impact
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="w-16 h-16 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-forest-green mb-2">KALRO</h3>
+                    <p class="text-gray-600 text-sm">Kenya Agricultural and Livestock Research Organization</p>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="w-16 h-16 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-forest-green mb-2">Egerton University</h3>
+                    <p class="text-gray-600 text-sm">Technical research and development partnership</p>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="w-16 h-16 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-forest-green mb-2">African Food Fellowship</h3>
+                    <p class="text-gray-600 text-sm">2023 African Food Fellow recognition</p>
+                </div>
+                
+                <div class="impact-card p-6 text-center fade-in-section">
+                    <div class="w-16 h-16 bg-success-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-forest-green mb-2">AgriBiz Kenya</h3>
+                    <p class="text-gray-600 text-sm">2023 Most Innovative Agri-SME finalist</p>
+                </div>
+            </div>
+            
+            <!-- Media Features -->
+            <div class="fade-in-section">
+                <h3 class="text-2xl font-semibold text-forest-green text-center mb-8">Media Recognition</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                        <h4 class="font-semibold text-forest-green mb-2">KBC "Young & Industrious"</h4>
+                        <p class="text-gray-600 text-sm">Featured story on national television highlighting youth entrepreneurship</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                        <h4 class="font-semibold text-forest-green mb-2">Citizen TV "Shamba Shape-Up"</h4>
+                        <p class="text-gray-600 text-sm">Transformation feature showing before/after garden installations</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                        <h4 class="font-semibold text-forest-green mb-2">NTV "Food Friday"</h4>
+                        <p class="text-gray-600 text-sm">Food security discussion and urban farming solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in-section">
+                <h2 class="text-4xl font-display font-bold mb-6">Be Part of the Impact</h2>
+                <p class="text-xl mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Join our growing community of urban farmers. Whether you're a family, school, or organization, 
+                    we have solutions to help you grow safe, organic food and contribute to food security.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="services.html" class="bg-success-green hover:bg-white hover:text-forest-green text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105">
+                        Start Your Garden
+                    </a>
+                    <a href="about.html" class="border-2 border-white text-white hover:bg-white hover:text-forest-green px-8 py-4 rounded-lg text-lg font-semibold transition-all">
+                        Partner With Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-green text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-display font-bold mb-4">Shamba Connect</div>
+                <p class="text-warm-cream mb-6">Safe Food, Healthy Families - Growing Communities Together</p>
+                
+                <div class="border-t border-medium-green pt-6">
+                    <p class="text-warm-cream">
+                        © 2024 Shamba Connect. All rights reserved. | 
+                        Utawala Estate, Nairobi, Kenya | 
+                        Transforming urban spaces, one garden at a time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    
+    <!-- Initialize impact chart -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize impact growth chart
+            if (typeof echarts !== 'undefined') {
+                const impactChart = echarts.init(document.getElementById('impact-chart'));
+                
+                const option = {
+                    title: {
+                        text: 'Gardens Installed Over Time',
+                        textStyle: {
+                            color: '#2D5016',
+                            fontSize: 18,
+                            fontWeight: 'bold'
+                        }
+                    },
+                    tooltip: {
+                        trigger: 'axis',
+                        backgroundColor: '#F5F5DC',
+                        borderColor: '#2D5016',
+                        textStyle: {
+                            color: '#2C2C2C'
+                        }
+                    },
+                    legend: {
+                        data: ['Gardens Installed', 'Farmers Trained'],
+                        bottom: 10
+                    },
+                    xAxis: {
+                        type: 'category',
+                        data: ['2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                        axisLine: {
+                            lineStyle: {
+                                color: '#4A7C59'
+                            }
+                        }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLine: {
+                            lineStyle: {
+                                color: '#4A7C59'
+                            }
+                        }
+                    },
+                    series: [
+                        {
+                            name: 'Gardens Installed',
+                            data: [50, 180, 350, 520, 800, 1200, 1800],
+                            type: 'line',
+                            smooth: true,
+                            lineStyle: {
+                                color: '#2D5016',
+                                width: 3
+                            },
+                            itemStyle: {
+                                color: '#4A7C59'
+                            },
+                            areaStyle: {
+                                color: {
+                                    type: 'linear',
+                                    x: 0,
+                                    y: 0,
+                                    x2: 0,
+                                    y2: 1,
+                                    colorStops: [{
+                                        offset: 0, color: 'rgba(74, 124, 89, 0.3)'
+                                    }, {
+                                        offset: 1, color: 'rgba(74, 124, 89, 0.1)'
+                                    }]
+                                }
+                            }
+                        },
+                        {
+                            name: 'Farmers Trained',
+                            data: [100, 300, 600, 1000, 1800, 2800, 4000],
+                            type: 'line',
+                            smooth: true,
+                            lineStyle: {
+                                color: '#8B4513',
+                                width: 3
+                            },
+                            itemStyle: {
+                                color: '#8B4513'
+                            },
+                            areaStyle: {
+                                color: {
+                                    type: 'linear',
+                                    x: 0,
+                                    y: 0,
+                                    x2: 0,
+                                    y2: 1,
+                                    colorStops: [{
+                                        offset: 0, color: 'rgba(139, 69, 19, 0.3)'
+                                    }, {
+                                        offset: 1, color: 'rgba(139, 69, 19, 0.1)'
+                                    }]
+                                }
+                            }
+                        }
+                    ]
+                };
+                
+                impactChart.setOption(option);
+                
+                // Responsive chart
+                window.addEventListener('resize', () => {
+                    impactChart.resize();
+                });
+            }
+            
+            // Animate metric numbers
+            const metricNumbers = document.querySelectorAll('.metric-number');
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const metricObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateMetricNumber(entry.target);
+                        metricObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            metricNumbers.forEach(number => {
+                metricObserver.observe(number);
+            });
+
+            function animateMetricNumber(element) {
+                const target = parseInt(element.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            }
+        });
+    </script>
+</body>
+</html>

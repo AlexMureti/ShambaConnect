@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Shamba Connect</title>
+    <meta name="description" content="Complete urban agriculture services including kitchen gardens, rabbit units, training, and organic inputs. Transform your space with our expert solutions.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#2D5016',
+                        'medium-green': '#4A7C59',
+                        'earth-brown': '#8B4513',
+                        'warm-cream': '#F5F5DC',
+                        'success-green': '#228B22'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'script': ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .services-hero-bg {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.8), rgba(74, 124, 89, 0.6)), 
+                        url('resources/garden-transformation.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .garden-builder {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(45, 80, 22, 0.1);
+        }
+        
+        .builder-panel {
+            padding: 24px;
+            border-right: 1px solid #e5e7eb;
+        }
+        
+        .preview-area {
+            min-height: 400px;
+            background: linear-gradient(135deg, #f0f9ff, #ecfdf5);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .space-type, .garden-type, .plant-option {
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .space-type:hover, .garden-type:hover, .plant-option:hover {
+            border-color: #4A7C59;
+            background-color: #f0f9ff;
+        }
+        
+        .space-type.selected, .garden-type.selected, .plant-option.selected {
+            border-color: #2D5016;
+            background-color: #ecfdf5;
+            color: #2D5016;
+            font-weight: 600;
+        }
+        
+        .preview-space, .preview-garden, .preview-plant {
+            position: absolute;
+            background: rgba(74, 124, 89, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .preview-space {
+            background: rgba(45, 80, 22, 0.9);
+            top: 20px;
+            left: 20px;
+        }
+        
+        .preview-garden {
+            background: rgba(139, 69, 19, 0.8);
+        }
+        
+        .preview-plant {
+            background: rgba(34, 139, 34, 0.8);
+        }
+        
+        .cost-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2D5016;
+            text-align: center;
+            padding: 20px;
+            background: #ecfdf5;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            height: 100%;
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .builder-panel {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .cost-display {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-warm-cream font-body text-gray-800">
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-forest-green">Shamba Connect</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">Home</a>
+                    <a href="services.html" class="nav-link text-forest-green font-semibold">Services</a>
+                    <a href="impact.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">Impact</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-forest-green transition-colors">About</a>
+                    <a href="#contact" class="nav-link bg-forest-green text-white px-4 py-2 rounded-lg hover:bg-medium-green transition-colors">Contact</a>
+                </div>
+                
+                <button class="nav-toggle md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="services-hero-bg pt-24 pb-16 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6">Transform Your Space Into a Food Paradise</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+                From small balconies to spacious backyards, we create productive food gardens that feed families, 
+                build communities, and restore our connection to the earth.
+            </p>
+            <a href="#garden-builder" class="bg-success-green hover:bg-white hover:text-forest-green text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105">
+                Design Your Garden Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Interactive Garden Builder -->
+    <section id="garden-builder" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Design Your Perfect Garden</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Use our interactive garden builder to visualize your space and get an instant cost estimate
+                </p>
+            </div>
+            
+            <div class="garden-builder max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-4">
+                    <!-- Left Panel - Space & Garden Types -->
+                    <div class="builder-panel lg:col-span-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-4">1. Choose Your Space</h3>
+                        <div class="space-y-2 mb-8">
+                            <div class="space-type" data-space="balcony">
+                                <div class="font-semibold">🏢 Balcony</div>
+                                <div class="text-sm text-gray-600">Small apartment balcony</div>
+                            </div>
+                            <div class="space-type" data-space="backyard">
+                                <div class="font-semibold">🏡 Backyard</div>
+                                <div class="text-sm text-gray-600">Private residential yard</div>
+                            </div>
+                            <div class="space-type" data-space="rooftop">
+                                <div class="font-semibold">🏠 Rooftop</div>
+                                <div class="text-sm text-gray-600">Building rooftop space</div>
+                            </div>
+                            <div class="space-type" data-space="school">
+                                <div class="font-semibold">🎓 School</div>
+                                <div class="text-sm text-gray-600">Educational institution</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-forest-green mb-4">2. Select Garden Type</h3>
+                        <div class="space-y-2 mb-8">
+                            <div class="garden-type" data-garden="vertical">
+                                <div class="font-semibold">🗼 Vertical Tower</div>
+                                <div class="text-sm text-gray-600">Stackable wooden/plastic towers</div>
+                            </div>
+                            <div class="garden-type" data-garden="raised">
+                                <div class="font-semibold">🪴 Raised Bed</div>
+                                <div class="text-sm text-gray-600">Elevated growing space</div>
+                            </div>
+                            <div class="garden-type" data-garden="sack">
+                                <div class="font-semibold">🧺 Sack Garden</div>
+                                <div class="text-sm text-gray-600">Vertical sack growing system</div>
+                            </div>
+                            <div class="garden-type" data-garden="rabbit">
+                                <div class="font-semibold">🐰 Rabbit Unit</div>
+                                <div class="text-sm text-gray-600">Complete rabbit farming setup</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-forest-green mb-4">3. Choose Plants</h3>
+                        <div class="space-y-2">
+                            <div class="plant-option" data-plant="vegetables">
+                                <div class="font-semibold">🥬 Vegetables</div>
+                                <div class="text-sm text-gray-600">Spinach, kale, tomatoes</div>
+                            </div>
+                            <div class="plant-option" data-plant="herbs">
+                                <div class="font-semibold">🌿 Herbs</div>
+                                <div class="text-sm text-gray-600">Basil, coriander, mint</div>
+                            </div>
+                            <div class="plant-option" data-plant="fruits">
+                                <div class="font-semibold">🍓 Fruits</div>
+                                <div class="text-sm text-gray-600">Strawberries, peppers</div>
+                            </div>
+                            <div class="plant-option" data-plant="indigenous">
+                                <div class="font-semibold">🌱 Indigenous</div>
+                                <div class="text-sm text-gray-600">Traditional vegetables</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Center Panel - Preview -->
+                    <div class="lg:col-span-2 p-6">
+                        <h3 class="text-xl font-semibold text-forest-green mb-4">Garden Preview</h3>
+                        <div class="garden-preview preview-area">
+                            <div class="flex items-center justify-center h-full text-gray-500">
+                                <div class="text-center">
+                                    <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                    </svg>
+                                    <p>Select options to see your garden design</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Panel - Cost & Booking -->
+                    <div class="builder-panel lg:col-span-1">
+                        <h3 class="text-xl font-semibold text-forest-green mb-4">Estimated Cost</h3>
+                        <div class="cost-display">
+                            KES 0
+                        </div>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="text-sm text-gray-600">
+                                <strong>Includes:</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li>• Complete installation</li>
+                                    <li>• Quality seedlings</li>
+                                    <li>• Training session</li>
+                                    <li>• 3 months support</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <form class="booking-form space-y-4">
+                            <input type="hidden" name="estimated_cost" value="0">
+                            
+                            <div>
+                                <input type="text" name="name" placeholder="Your Name" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-success-green focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <input type="email" name="email" placeholder="Email Address" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-success-green focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <input type="tel" name="phone" placeholder="Phone Number" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-success-green focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <textarea name="message" placeholder="Tell us about your space..." rows="3" 
+                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-success-green focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-forest-green text-white py-3 px-4 rounded-lg font-semibold hover:bg-medium-green transition-colors">
+                                Book Free Assessment
+                            </button>
+                        </form>
+                        
+                        <div class="mt-6 p-4 bg-success-green/10 rounded-lg">
+                            <p class="text-sm text-forest-green">
+                                <strong>Why book with us?</strong><br>
+                                • Free space assessment<br>
+                                • Custom garden design<br>
+                                • Expert installation<br>
+                                • Ongoing support
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Youtube video that can play on the website-->
+     <section class="py-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Watch Our Video</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover how Shamba Connect can transform your urban space into a thriving garden.  
+
+    <!-- Detailed Services -->
+    <section class="py-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">Our Complete Service Portfolio</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Everything you need for successful urban farming, from installation to harvest
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Kitchen Gardens -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-success-green to-medium-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-forest-green mb-4">Kitchen Garden Installation</h3>
+                        <p class="text-gray-600 mb-4">
+                            Transform any small space into a productive food garden with our innovative vertical systems, 
+                            raised beds, and container solutions.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Stackable wooden/plastic vertical towers</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Custom raised beds and container gardens</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Sack and tyre garden systems</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Weekly agronomic support and WhatsApp diagnostics</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-2xl font-bold text-forest-green">From KES 4,500</div>
+                            <button class="bg-forest-green text-white px-6 py-2 rounded-lg hover:bg-medium-green transition-colors">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rabbit Units -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-earth-brown to-success-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-forest-green mb-4">Rabbit Unit Set-up & Management</h3>
+                        <p class="text-gray-600 mb-4">
+                            Complete rabbit farming solutions providing sustainable protein, organic fertilizer, 
+                            and additional income streams for urban families.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>California White & New Zealand White breeding stock</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Professional cage systems and equipment</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Feed formulation manuals and training</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Rabbit meat, pelts, and organic fertilizer sales</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-2xl font-bold text-forest-green">Complete Packages</div>
+                            <button class="bg-forest-green text-white px-6 py-2 rounded-lg hover:bg-medium-green transition-colors">
+                                Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training & Consultancy -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-medium-green to-forest-green flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-forest-green mb-4">Training & Consultancy</h3>
+                        <p class="text-gray-600 mb-4">
+                            Comprehensive training programs and expert consultancy to ensure your urban farming 
+                            success, whether you're a beginner or looking to scale up.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Half-day backyard farming clinics</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Weekend masterclasses for families</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>School agriculture club programs</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Digital training platform (coming soon)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-2xl font-bold text-forest-green">Group & Individual</div>
+                            <button class="bg-forest-green text-white px-6 py-2 rounded-lg hover:bg-medium-green transition-colors">
+                                View Schedule
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Organic Inputs -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in-section">
+                    <div class="h-48 bg-gradient-to-r from-success-green to-earth-brown flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-forest-green mb-4">Organic Inputs & Supplies</h3>
+                        <p class="text-gray-600 mb-4">
+                            High-quality organic inputs and supplies to ensure your garden thrives naturally. 
+                            Everything from seedlings to fertilizers, all certified organic.
+                        </p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Certified organic seedlings and seeds</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Light-weight potting mix and vermicast</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Biochar and organic pesticides</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-success-green mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Collapsible drip irrigation kits</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-2xl font-bold text-forest-green">Quality Guaranteed</div>
+                            <button class="bg-forest-green text-white px-6 py-2 rounded-lg hover:bg-medium-green transition-colors">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-display font-bold text-forest-green mb-4">What Our Clients Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Real stories from families and institutions transformed by urban farming
+                </p>
+            </div>
+            
+            <div class="splide" id="testimonials-slider">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="testimonial-card">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-success-green rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                        WM
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green">Wanjiku M.</h4>
+                                        <p class="text-gray-600">Utawala Resident</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "Shamba Connect transformed my small balcony into a food paradise. We now harvest fresh vegetables 
+                                    every week, and my children love helping with the garden. The training was excellent!"
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="testimonial-card">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-success-green rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                        JK
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green">John Kamau</h4>
+                                        <p class="text-gray-600">School Principal</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "The school garden program has been incredible. Students are learning about nutrition, 
+                                    responsibility, and science while enjoying fresh vegetables in their meals."
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="testimonial-card">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-success-green rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                        AO
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green">Achieng O.</h4>
+                                        <p class="text-gray-600">Makongeni Health Centre</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    "The demo garden provides fresh vegetables for our expectant mothers. It's amazing to see 
+                                    how urban farming can support community health initiatives."
+                                </p>
+                                <div class="flex text-yellow-400">
+                                    ★★★★★
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in-section">
+                <h2 class="text-4xl font-display font-bold mb-6">Ready to Start Your Urban Farm?</h2>
+                <p class="text-xl mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Join thousands of families who are already growing their own food. Get your free garden assessment 
+                    and start your journey to food security today.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#garden-builder" class="bg-success-green hover:bg-white hover:text-forest-green text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105">
+                        Design Your Garden
+                    </a>
+                    <a href="tel:+254725684352" class="border-2 border-white text-white hover:bg-white hover:text-forest-green px-8 py-4 rounded-lg text-lg font-semibold transition-all">
+                        Call: 0725 684 352
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-green text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-display font-bold mb-4">Shamba Connect</div>
+                <p class="text-warm-cream mb-6">Safe Food, Healthy Families - Growing Communities Together</p>
+                
+                <div class="border-t border-medium-green pt-6">
+                    <p class="text-warm-cream">
+                        © 2025 Shamba Connect. All rights reserved. | 
+                        Utawala Estate, Nairobi, Kenya | 
+                        Transforming urban spaces, one garden at a time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    
+    <!-- Initialize testimonial slider -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof Splide !== 'undefined') {
+                new Splide('#testimonials-slider', {
+                    type: 'loop',
+                    perPage: 3,
+                    perMove: 1,
+                    gap: '2rem',
+                    autoplay: true,
+                    interval: 5000,
+                    breakpoints: {
+                        1024: {
+                            perPage: 2,
+                        },
+                        768: {
+                            perPage: 1,
+                        }
+                    }
+                }).mount();
+            }
+        });
+    </script>
+</body>
+</html>
