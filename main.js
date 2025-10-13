@@ -2,7 +2,7 @@
 // Interactive functionality for urban agriculture website
 
 // Initialize all components when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeAnimations();
     initializeInteractiveComponents();
     initializeScrollEffects();
@@ -73,16 +73,16 @@ function animateCounter(element) {
 function initializeInteractiveComponents() {
     // Garden Builder
     initializeGardenBuilder();
-    
+
     // Service cards hover effects
     initializeServiceCards();
-    
+
     // Timeline interactions
     initializeTimeline();
-    
+
     // Form handling
     initializeForms();
-    
+
     // Image galleries
     initializeGalleries();
 }
@@ -140,7 +140,7 @@ function initializeGardenBuilder() {
         garden.addEventListener('click', () => {
             garden.classList.toggle('selected');
             const gardenType = garden.dataset.garden;
-            
+
             if (garden.classList.contains('selected')) {
                 if (!selectedGardens.includes(gardenType)) {
                     selectedGardens.push(gardenType);
@@ -148,7 +148,7 @@ function initializeGardenBuilder() {
             } else {
                 selectedGardens = selectedGardens.filter(g => g !== gardenType);
             }
-            
+
             updatePreview();
             updateCost();
         });
@@ -159,7 +159,7 @@ function initializeGardenBuilder() {
         plant.addEventListener('click', () => {
             plant.classList.toggle('selected');
             const plantType = plant.dataset.plant;
-            
+
             if (plant.classList.contains('selected')) {
                 if (!selectedPlants.includes(plantType)) {
                     selectedPlants.push(plantType);
@@ -167,7 +167,7 @@ function initializeGardenBuilder() {
             } else {
                 selectedPlants = selectedPlants.filter(p => p !== plantType);
             }
-            
+
             updatePreview();
             updateCost();
         });
@@ -175,9 +175,9 @@ function initializeGardenBuilder() {
 
     function updatePreview() {
         if (!previewArea) return;
-        
+
         previewArea.innerHTML = '';
-        
+
         if (selectedSpace) {
             const spaceElement = document.createElement('div');
             spaceElement.className = `preview-space preview-${selectedSpace}`;
@@ -202,27 +202,27 @@ function initializeGardenBuilder() {
 
     function updateCost() {
         if (!costDisplay) return;
-        
+
         let totalCost = 0;
-        
+
         if (selectedSpace && pricing.spaces[selectedSpace]) {
             totalCost += pricing.spaces[selectedSpace];
         }
-        
+
         selectedGardens.forEach(garden => {
             if (pricing.gardens[garden]) {
                 totalCost += pricing.gardens[garden];
             }
         });
-        
+
         selectedPlants.forEach(plant => {
             if (pricing.plants[plant]) {
                 totalCost += pricing.plants[plant];
             }
         });
-        
+
         costDisplay.textContent = `KES ${totalCost.toLocaleString()}`;
-        
+
         // Update booking form
         const bookingForm = document.querySelector('.booking-form');
         if (bookingForm) {
@@ -237,13 +237,13 @@ function initializeGardenBuilder() {
 // Service cards hover effects
 function initializeServiceCards() {
     const serviceCards = document.querySelectorAll('.service-card');
-    
+
     serviceCards.forEach(card => {
         card.addEventListener('mouseenter', () => {
             card.style.transform = 'translateY(-8px)';
             card.style.boxShadow = '0 12px 24px rgba(45, 80, 22, 0.15)';
         });
-        
+
         card.addEventListener('mouseleave', () => {
             card.style.transform = 'translateY(0)';
             card.style.boxShadow = '0 4px 12px rgba(45, 80, 22, 0.1)';
@@ -254,7 +254,7 @@ function initializeServiceCards() {
 // Timeline functionality
 function initializeTimeline() {
     const timelineItems = document.querySelectorAll('.timeline-item');
-    
+
     const timelineObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -262,7 +262,7 @@ function initializeTimeline() {
             }
         });
     }, { threshold: 0.3 });
-    
+
     timelineItems.forEach(item => {
         timelineObserver.observe(item);
     });
@@ -271,10 +271,10 @@ function initializeTimeline() {
 // Form handling
 function initializeForms() {
     const forms = document.querySelectorAll('form');
-    
+
     forms.forEach(form => {
         form.addEventListener('submit', handleFormSubmit);
-        
+
         // Add validation
         const inputs = form.querySelectorAll('input, textarea, select');
         inputs.forEach(input => {
@@ -286,17 +286,17 @@ function initializeForms() {
 
 function handleFormSubmit(e) {
     e.preventDefault();
-    
+
     const form = e.target;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
-    
+
     // Show loading state
     const submitButton = form.querySelector('button[type="submit"]');
     const originalText = submitButton.textContent;
     submitButton.textContent = 'Sending...';
     submitButton.disabled = true;
-    
+
     // Simulate form submission (replace with actual endpoint)
     setTimeout(() => {
         showNotification('Thank you! We\'ll get back to you within 24 hours.', 'success');
@@ -309,10 +309,10 @@ function handleFormSubmit(e) {
 function validateField(e) {
     const field = e.target;
     const value = field.value.trim();
-    
+
     // Remove existing error styling
     field.classList.remove('error');
-    
+
     // Validate based on field type
     if (field.type === 'email' && value && !isValidEmail(value)) {
         showFieldError(field, 'Please enter a valid email address');
@@ -325,13 +325,13 @@ function validateField(e) {
 
 function showFieldError(field, message) {
     field.classList.add('error');
-    
+
     // Remove existing error message
     const existingError = field.parentNode.querySelector('.field-error');
     if (existingError) {
         existingError.remove();
     }
-    
+
     // Add new error message
     const errorElement = document.createElement('div');
     errorElement.className = 'field-error';
@@ -342,7 +342,7 @@ function showFieldError(field, message) {
 function clearFieldError(e) {
     const field = e.target;
     field.classList.remove('error');
-    
+
     const errorElement = field.parentNode.querySelector('.field-error');
     if (errorElement) {
         errorElement.remove();
@@ -360,10 +360,10 @@ function isValidPhone(phone) {
 // Gallery functionality
 function initializeGalleries() {
     const galleries = document.querySelectorAll('.image-gallery');
-    
+
     galleries.forEach(gallery => {
         const images = gallery.querySelectorAll('img');
-        
+
         images.forEach(img => {
             img.addEventListener('click', () => {
                 openLightbox(img.src, img.alt);
@@ -382,16 +382,16 @@ function openLightbox(src, alt) {
             <button class="lightbox-close">&times;</button>
         </div>
     `;
-    
+
     document.body.appendChild(lightbox);
-    
+
     // Close on click
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
             document.body.removeChild(lightbox);
         }
     });
-    
+
     // Close on escape key
     document.addEventListener('keydown', function escapeHandler(e) {
         if (e.key === 'Escape') {
@@ -407,10 +407,10 @@ function openLightbox(src, alt) {
 function initializeScrollEffects() {
     // Parallax effect for hero sections
     const heroes = document.querySelectorAll('.hero-section');
-    
+
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
-        
+
         heroes.forEach(hero => {
             const rate = scrolled * -0.5;
             const heroImage = hero.querySelector('.hero-image');
@@ -419,10 +419,10 @@ function initializeScrollEffects() {
             }
         });
     });
-    
+
     // Fade in animations for sections
     const sections = document.querySelectorAll('.fade-in-section');
-    
+
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -430,7 +430,7 @@ function initializeScrollEffects() {
             }
         });
     }, { threshold: 0.1 });
-    
+
     sections.forEach(section => {
         sectionObserver.observe(section);
     });
@@ -441,23 +441,23 @@ function initializeNavigation() {
     const nav = document.querySelector('.main-nav');
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
     // Mobile menu toggle
     if (navToggle) {
         navToggle.addEventListener('click', () => {
             nav.classList.toggle('nav-open');
         });
     }
-    
+
     // Smooth scroll for anchor links
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
-            
+
             if (href.startsWith('#')) {
                 e.preventDefault();
                 const target = document.querySelector(href);
-                
+
                 if (target) {
                     const offsetTop = target.offsetTop - 80;
                     window.scrollTo({
@@ -466,12 +466,12 @@ function initializeNavigation() {
                     });
                 }
             }
-            
+
             // Close mobile menu
             nav.classList.remove('nav-open');
         });
     });
-    
+
     // Active link highlighting
     window.addEventListener('scroll', updateActiveNavLink);
 }
@@ -479,19 +479,19 @@ function initializeNavigation() {
 function updateActiveNavLink() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
     let current = '';
-    
+
     sections.forEach(section => {
         const sectionTop = section.offsetTop - 100;
         const sectionHeight = section.clientHeight;
-        
-        if (window.pageYOffset >= sectionTop && 
+
+        if (window.pageYOffset >= sectionTop &&
             window.pageYOffset < sectionTop + sectionHeight) {
             current = section.getAttribute('id');
         }
     });
-    
+
     navLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${current}`) {
@@ -500,19 +500,48 @@ function updateActiveNavLink() {
     });
 }
 
+// Mobile menu functionality
+document.addEventListener('DOMContentLoaded', function () {
+    const navToggle = document.querySelector('.nav-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    navToggle.addEventListener('click', function () {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('show');
+    });
+
+    // Close mobile menu when clicking a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('show');
+        });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (event) {
+        const isClickInside = mobileMenu.contains(event.target) || navToggle.contains(event.target);
+        if (!isClickInside && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('show');
+        }
+    });
+});
+
 // Utility functions
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
     notification.textContent = message;
-    
+
     document.body.appendChild(notification);
-    
+
     // Animate in
     setTimeout(() => {
         notification.classList.add('show');
     }, 100);
-    
+
     // Remove after 5 seconds
     setTimeout(() => {
         notification.classList.remove('show');
@@ -527,12 +556,12 @@ function showNotification(message, type = 'info') {
 // Initialize charts if ECharts is available
 function initializeCharts() {
     if (typeof echarts === 'undefined') return;
-    
+
     // Impact growth chart
     const impactChart = document.getElementById('impact-chart');
     if (impactChart) {
         const chart = echarts.init(impactChart);
-        
+
         const option = {
             title: {
                 text: 'Gardens Installed Over Time',
@@ -594,9 +623,9 @@ function initializeCharts() {
                 }
             }]
         };
-        
+
         chart.setOption(option);
-        
+
         // Responsive chart
         window.addEventListener('resize', () => {
             chart.resize();
